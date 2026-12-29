@@ -2,8 +2,9 @@
 using namespace std;
 
 int main() {
-    int arr[5];
-    int max, min, sum1=0, sum2=0;
+    long arr[5];
+    long max, min, sum1=0, sum2=0;
+    bool istrue= false;
 
     for (int i = 0; i < 5; i++) {
         cin >> arr[i];
@@ -25,14 +26,20 @@ int main() {
     
     
 
-    for (int i = 0; i < 5; i++){
-        if (arr[i] != min){
+    for (int i = 0; i < 5; i++){ 
+        if (arr[i] == min && !istrue){
+            istrue = true;
+        }else{
             sum1 += arr[i];
         }
     }
 
+    istrue = false;
+
     for (int i = 0; i < 5; i++){
-        if (arr[i] != max){
+        if (arr[i] == max && !istrue){
+            istrue = true;
+        }else{
             sum2 += arr[i];
         }
     }
